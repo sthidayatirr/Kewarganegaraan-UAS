@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Belajar UAS PKn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--tx:#1f2a24;--mu:#5d6b63;--ac:#1f7a5c;--ac2:#e3f2ec;--bd:#dcd8cc}
+@media (prefers-color-scheme:dark){:root{--bg:#121815;--card:#1c2520;--tx:#e8eee9;--mu:#9fb0a6;--ac:#5fcf9f;--ac2:#1f3a2e;--bd:#2c3a33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 2px}
+.sub{color:var(--mu);margin:0 0 14px;font-size:.9rem}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-weight:600}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;margin-bottom:12px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{padding:13px 14px;font-weight:700;cursor:pointer}
+details[open] summary{background:var(--ac2)}
+.pt{padding:10px 14px;border-top:1px solid var(--bd);font-size:.95rem}
+.pt b{color:var(--ac)}
+.fc{background:var(--card);border:1px solid var(--bd);border-radius:16px;min-height:240px;padding:22px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;text-align:center}
+.fc small{color:var(--mu);margin-bottom:10px}
+.fc .t{font-size:1.1rem;font-weight:600}
+.fc.back{background:var(--ac2)}
+.nav{display:flex;gap:8px;margin-top:12px}
+.nav button{flex:1;padding:11px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit}
+.nav .k{background:var(--ac);color:#fff;border-color:var(--ac)}
+.cnt{text-align:center;color:var(--mu);font-size:.85rem;margin-top:10px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Belajar UAS PKn</h1>
+<p class="sub">Rangkuman per pertemuan + flashcard. Ketuk kartu untuk membalik.</p>
+<div class="tabs"><button id="b1" class="on">Rangkuman</button><button id="b2">Flashcard</button></div>
+
+<section id="s1">
+<input id="q" type="search" placeholder="Cari istilah, mis. Habermas…">
+<div id="list"></div>
+</section>
+
+<section id="s2" hidden>
+<div class="fc" id="card"></div>
+<div class="nav"><button id="pv">‹ Sebelumnya</button><button id="kn" class="k">Hafal ✓</button><button id="nx">Berikutnya ›</button></div>
+<div class="cnt" id="cnt"></div>
+</section>
+</main>
+<script>
+var M=[
+["Pertemuan 6: Konstitusi dan Demokrasi",[
+["Pertanyaan mendasar","Demokrasi menjawab siapa yang berhak menentukan arah negara (kedaulatan rakyat, Pasal 1 Ayat 2 UUD 1945); negara hukum menjelaskan bagaimana kekuasaan dijalankan dan dibatasi (Pasal 1 Ayat 3)."],
+["Evolusi pembatasan kekuasaan","Klasik (Plato & Aristoteles): dari Philosopher King ke Nomoi (hukum sebagai penguasa tertinggi). Pencerahan (Locke & Rousseau): social contract, hak alamiah, volonté générale. Trias Politica (Montesquieu, 1748): legislatif, eksekutif, yudikatif dipisah untuk mencegah absolutisme."],
+["Rechtsstaat vs Rule of Law","Rechtsstaat: Eropa Kontinental (Civil Law), tokoh F.J. Stahl, kodifikasi UU tertulis, fokus kepastian hukum & keabsahan prosedural. Rule of Law: Anglo-Saxon (Common Law), tokoh A.V. Dicey, yurisprudensi/case law, fokus keadilan substantif & kesetaraan hak."],
+["Mayoritarian vs Konstitusional","Mayoritarian mengutamakan suara mayoritas mutlak dan berisiko mengabaikan minoritas; Konstitusional memproses kehendak mayoritas dalam batas konstitusi dan melindungi minoritas."],
+["Sintesis Habermas (co-originality)","Hukum dan demokrasi lahir bersamaan. Tanpa hukum, demokrasi jadi tirani mayoritas/mobokrasi; tanpa demokrasi, hukum jadi otoritarianisme legalistik."],
+["Checks and balances & Negara Hukum Pancasila","MK sebagai Guardian of the Constitution (menguji UU terhadap UUD), MA menguji peraturan di bawah UU. Negara Hukum Pancasila: nilai ketuhanan, kekeluargaan & gotong royong (deliberative democracy), pluralisme hukum, keadilan substantif."],
+["Sejarah demokrasi Indonesia","Parlementer (1950–1959, berakhir Dekrit Presiden) → Terpimpin (1959–1965) → Orde Baru (1966–1998, sentralistik-otoriter) → Reformasi (1998–kini: amandemen UUD, desentralisasi, MK, KPK, KY)."],
+["Ancaman & partisipasi bermakna","Ancaman: autocratic legalism, oligarki/regulatory capture, disinformasi & politik identitas. Partisipasi bermakna: right to be heard, to be considered, to be explained (Putusan MK No. 91/PUU-XVIII/2020)."]]],
+["Pertemuan 7: Masyarakat Madani",[
+["Pengertian","Dari bahasa Arab madana/madaniy (membangun/membuat beradab). Masyarakat mandiri, demokratis, beradab, menjunjung hukum dan HAM, dengan hubungan konstruktif, kritis, dan setara dengan negara."],
+["Civil Society vs Masyarakat Madani","Civil society berakar pada Renaissance/Locke/Rousseau dengan social contract sekuler. Masyarakat Madani terinspirasi Piagam Madinah, memadukan etik-moral transendental (Ketuhanan YME) dengan kearifan lokal Pancasila."],
+["Enam pilar","Demokratis, supremasi hukum, toleransi & pluralisme, keadilan sosial, ruang publik bebas, kemandirian."],
+["Relasi segitiga","Negara: hukum, keamanan, pelayanan publik. Masyarakat Madani: solidaritas dan kontrol sosial. Warga negara: menggerakkan keduanya."],
+["Tangga partisipasi","Pasif (mengetahui, menyadari, peduli) → aktif madani (berpartisipasi, mengawasi, berkontribusi, mengevaluasi)."],
+["Pancasila sebagai sistem operasi kewarganegaraan","Sila 1: beribadah tanpa paksaan, menolak ateisme. Sila 2: HAM, menolak kekerasan. Sila 3: merawat kebhinekaan, mencegah polarisasi. Sila 4: pemilih cerdas, musyawarah mufakat, menolak oligarki. Sila 5: akses ekonomi merata, melindungi kelompok rentan, menolak monopoli."],
+["Empat area aksi & peran pemuda","Pengawalan demokrasi, kewargaan digital, kultur antikorupsi (mikro & makro), solidaritas sosial & lingkungan. Peran: agent of change, social control, moral force, iron stock."]]],
+["Pertemuan 9: Nasionalisme, Moderasi Beragama, Toleransi",[
+["Lima nilai & landasan","Nasionalisme, moderasi beragama, toleransi, integritas, tanggung jawab sosial. Landasan: Pancasila, UUD 1945 Pasal 27 (persamaan kedudukan), Pasal 28J (pembatasan hak demi menghormati hak orang lain), Pasal 29 ayat (2) (kebebasan beragama)."],
+["Nasionalisme inklusif vs chauvinisme","Inklusif: cinta tanah air, menghargai keberagaman, terbuka pada kritik berbasis data. Chauvinisme: menganggap kelompok sendiri selalu unggul, melihat perbedaan sebagai ancaman, menolak kritik."],
+["Moderasi beragama (4 indikator)","Cara beragama yang adil dan seimbang (bukan relativisme): komitmen kebangsaan, toleransi, anti-kekerasan, akomodatif pada budaya lokal."],
+["Toleransi pasif vs aktif","Pasif: sekadar tidak mengganggu. Aktif: membangun akses, partisipasi, kerja sama setara. Toleransi tidak berarti membiarkan kekerasan, perundungan, atau diskriminasi."],
+["Integritas & tanggung jawab sosial","Integritas: keselarasan nilai, ucapan, tindakan. Tahapan tanggung jawab sosial: pahami masalah → tentukan tujuan → rancang kegiatan → laksanakan etis → laporkan hasil."],
+["Analisis kasus FAKTA","Fakta, Aktor dan akibat, Ketentuan dan nilai, Tindakan alternatif, Akuntabilitas."]]],
+["Pertemuan 10: Pendidikan Anti Korupsi",[
+["Gunung es & dimensi","Korupsi bukan hanya kasus besar di permukaan, tetapi berakar dari kebiasaan kecil (menyontek, titip absen, penyalahgunaan fasilitas). Dimensi moral, sosial, hukum (UU 31/1999 jo. UU 20/2001)."],
+["Fraud Triangle (Donald Cressey)","Pressure (motivasi/tekanan), opportunity (celah sistem), rationalization (pembenaran mental)."],
+["Micro-corruption & 9 karakter","Menyontek, plagiarisme, manipulasi absensi, pemalsuan data, penyalahgunaan jabatan organisasi, nepotisme. Sembilan karakter: jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil."],
+["Integritas & budaya kerja","Integritas: selaras antara nilai, perkataan, tindakan meski tanpa pengawasan. Budaya kerja sehat = produktivitas + profesionalisme + integritas, termasuk keberanian whistleblowing."]]],
+["Pertemuan 11: Multikulturalisme, Resolusi Konflik, Kearifan Lokal",[
+["Multikulturalisme","Bukan sekadar fakta keberagaman, tetapi sikap mengakui, menerima, dan menghargai perbedaan dalam kesederajatan sosial dan hukum (Bhinneka Tunggal Ika)."],
+["Anatomi konflik & 4 virus disintegrasi","Permukaan: kekerasan, bentrok, hoaks. Akar: ketimpangan, kebijakan diskriminatif, benturan kepentingan, perubahan cepat. Empat virus: primordialisme, etnosentrisme, diskriminatif, stereotip."],
+["Spektrum intervensi (pihak ketiga rendah → tinggi)","Negosiasi → Rekonsiliasi → Konsiliasi → Mediasi → Arbitrase."],
+["Enam langkah resolusi","Identifikasi masalah → dialog & komunikasi → susun alternatif → capai kesepakatan → eksekusi komitmen → evaluasi & pemulihan."],
+["Kearifan lokal & konsensus","Akar (nilai/norma/tradisi), batang (ketahanan/modal sosial), daun (kerukunan/kelestarian). Contoh: Lembah Baliem, Tri Hita Karana & Awig-awig (Bali), Pela Gandong & Sasi (Maluku), Kampung Embong Arab. Konsensus: Sumpah Pemuda 1928 dan Pancasila 1945."]]],
+["Pertemuan 12: Penegakan HAM di Indonesia",[
+["Anatomi & generasi HAM","HAM bersifat kodrati, universal, tidak dapat dicabut (UU 39/1999). Generasi 1: sipil & politik. Generasi 2: ekonomi, sosial, budaya. Generasi 3: pembangunan & kolektif (lingkungan bersih, masyarakat adat)."],
+["Landasan & tiga kewajiban negara","Pancasila Sila 2, UUD 1945 Pasal 28A–28J (non-derogable rights di Pasal 28I), UU 39/1999, UU 26/2000. Kewajiban: Respect, Protect, Fulfill."],
+["Ekosistem penegakan","Komnas HAM (pengkajian, penyuluhan, pemantauan, mediasi, penyelidikan awal), Kejaksaan Agung (penyidikan & penuntutan), Pengadilan HAM. Pelanggaran HAM berat (UU 26/2000): genosida dan kejahatan terhadap kemanusiaan (sistematis/meluas); selain itu pelanggaran biasa."],
+["Penyelesaian & tantangan","Yudisial (retributif) dan non-yudisial (restoratif: kebenaran, pemulihan korban, memorialisasi, rekonsiliasi). Tantangan: impunitas, ketimpangan struktural (tajam ke bawah, tumpul ke atas), diskriminasi minoritas, apatisme publik."]]],
+["Pertemuan 13: Arsitektur Pemerintahan Terpercaya",[
+["Konteks & konsep","Krisis etika & hukum (maladministrasi) memicu krisis kepercayaan publik, sehingga perlu good governance. Pemerintah (bestuur) = organ formal; pemerintahan = proses mengemong (melindungi, mengasuh, melayani)."],
+["Hukum vs etika administrasi","Hukum (UU 23/2014, 30/2014, 25/2009): formal, tertulis, mengikat, sanksi eksternal, memberi kepastian, tetapi kaku dan punya zona abu-abu. Etika: mengarahkan diskresi, moral/internal, sanksi sosial, melahirkan kepercayaan publik."],
+["Good governance & e-government","UNDP & World Bank: sinergi Negara, Swasta, Masyarakat; pilar partisipasi, rule of law, transparansi, daya tanggap, konsensus, keadilan, efektif & efisien, akuntabilitas, visi strategis. E-Government (Inpres 3/2003): dari provider menjadi enabler, menekan korupsi (face-to-face), meningkatkan transparansi; tantangan: budaya paternalistik, SDM, resistensi, infrastruktur belum merata."]]]
+];
+var F=[
+["Apa perbedaan utama Rechtsstaat dan Rule of Law pada sumber hukum dan fokusnya?","Rechtsstaat (Civil Law): kodifikasi UU tertulis, fokus kepastian hukum & keabsahan prosedural. Rule of Law (Common Law): yurisprudensi/case law, fokus keadilan substantif & kesetaraan hak."],
+["Apa inti teori co-originality Habermas?","Hukum dan demokrasi lahir bersamaan dan saling mengandaikan: hak asasi menjamin otonomi partisipasi, proses demokratis memberi legitimasi pada hukum."],
+["Tiga unsur partisipasi bermakna dalam pembentukan peraturan?","Right to be heard, right to be considered, right to be explained (penjelasan atas masukan yang ditolak)."],
+["Hubungan Civil Society (Barat) dan Masyarakat Madani?","Civil society berakar pada social contract sekuler; Masyarakat Madani berlandaskan etik-moral transendental (Ketuhanan YME) dan Pancasila, dengan relasi konstruktif, kritis, setara terhadap negara."],
+["Empat indikator moderasi beragama?","Komitmen kebangsaan, toleransi, anti-kekerasan, akomodatif terhadap budaya lokal."],
+["Tiga komponen Fraud Triangle (Cressey)?","Pressure (tekanan), opportunity (kesempatan), rationalization (rasionalisasi)."],
+["Empat virus disintegrasi sosial?","Primordialisme, etnosentrisme, diskriminatif, stereotip."],
+["Urutan spektrum intervensi konflik, rendah ke tinggi?","Negosiasi → Rekonsiliasi → Konsiliasi → Mediasi → Arbitrase."],
+["Tiga kewajiban negara dalam HAM dan dua pelanggaran HAM berat (UU 26/2000)?","Respect, Protect, Fulfill. Pelanggaran berat: Genosida dan Kejahatan terhadap Kemanusiaan."],
+["Mengapa hukum saja tidak cukup tanpa etika administrasi?","Hukum kaku, bisa melahirkan birokrasi formalistik dan zona abu-abu (legal tapi tidak adil/manipulatif), sehingga etika mengarahkan diskresi aparatur."]
+];
+var $=function(i){return document.getElementById(i)};
+function render(t){var h="";M.forEach(function(m,i){var rows=m[1].filter(function(r){return !t||(m[0]+r[0]+r[1]).toLowerCase().indexOf(t)>-1});if(!rows.length)return;h+="<details"+(t?" open":"")+"><summary>"+m[0]+"</summary>"+rows.map(function(r){return '<div class="pt"><b>'+r[0]+".</b> "+r[1]+"</div>"}).join("")+"</details>"});$("list").innerHTML=h||'<p class="sub">Tidak ditemukan.</p>'}
+render("");
+$("q").oninput=function(){render(this.value.trim().toLowerCase())};
+var i=0,back=false,known={};
+function card(){var c=$("card");c.className="fc"+(back?" back":"");c.innerHTML="<small>"+(back?"Jawaban":"Pertanyaan")+" · kartu "+(i+1)+"</small><div class=\"t\">"+F[i][back?1:0]+"</div>";$("kn").textContent=known[i]?"Hafal ✓ (batal)":"Hafal ✓";$("cnt").textContent=Object.keys(known).length+" dari "+F.length+" kartu sudah hafal"}
+$("card").onclick=function(){back=!back;card()};
+$("nx").onclick=function(){i=(i+1)%F.length;back=false;card()};
+$("pv").onclick=function(){i=(i+F.length-1)%F.length;back=false;card()};
+$("kn").onclick=function(){if(known[i])delete known[i];else known[i]=1;card()};
+function tab(n){$("s1").hidden=n!=1;$("s2").hidden=n!=2;$("b1").className=n==1?"on":"";$("b2").className=n==2?"on":""}
+$("b1").onclick=function(){tab(1)};$("b2").onclick=function(){tab(2)};
+card();
+</script>
+</body>
+  </html>
